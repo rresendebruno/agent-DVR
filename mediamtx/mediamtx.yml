@@ -1,0 +1,26 @@
+# Config base do MediaMTX para o painel de cameras.
+# Os "paths" (uma por camera) sao adicionados dinamicamente pelo backend
+# via API de controle (api: yes), nao precisam ser listados aqui.
+
+logLevel: info
+
+api: yes
+apiAddress: 127.0.0.1:9997
+
+rtsp: no
+rtmp: no
+srt: no
+
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigins: ['*']
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+
+webrtc: yes
+webrtcAddress: :8889
+
+moq: no
+
+paths: {}

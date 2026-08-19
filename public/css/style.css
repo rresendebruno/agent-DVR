@@ -1,0 +1,420 @@
+:root {
+  --bg: #14161a;
+  --panel: #1d2025;
+  --border: #2c3036;
+  --text: #e7e9ec;
+  --muted: #9aa1ab;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --off: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:hover { background: #262a30; }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover { background: #2f6fdb; }
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--off);
+  color: var(--off);
+}
+
+main {
+  padding: 12px;
+}
+
+/* Em tela cheia, some com o topo do app (titulo/Configuracoes/Adicionar
+   DVR) e as bordas ao redor do quadro, pra ocupar a tela toda. O cabecalho
+   do DVR (nome, ‹ ›, tela cheia, remover) continua, pra dar pra navegar. */
+:fullscreen .topbar {
+  display: none;
+}
+
+:fullscreen main {
+  padding: 0;
+}
+
+:fullscreen #viewer-header {
+  padding: 8px 14px;
+  margin-bottom: 0;
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 60px;
+  font-size: 15px;
+}
+
+.dvr-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dvr-group-header h2 {
+  font-size: 15px;
+  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.dvr-group-header h2:hover {
+  background: var(--panel);
+  outline: 1px dashed var(--border);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--off);
+  flex-shrink: 0;
+}
+
+.status-dot.online { background: var(--ok); }
+
+.dvr-group-header .spacer { flex: 1; }
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-btn {
+  padding: 4px 10px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.page-info {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 42px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2px;
+  background: #000;
+}
+
+.tile {
+  position: relative;
+  background: #000;
+}
+
+.tile video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.tile-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  cursor: pointer;
+}
+
+.tile-label:hover {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15));
+}
+
+.tile-status {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(180, 60, 20, 0.85);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#dvr-form,
+#settings-form,
+#panel-form {
+  padding: 20px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#panel-form {
+  width: 480px;
+}
+
+#dvr-form h2,
+#settings-form h2,
+#panel-form h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+#dvr-form label,
+#settings-form label,
+#panel-form label {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#dvr-form input,
+#dvr-form select,
+#settings-form input,
+#panel-form input[type='text'] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin: -4px 0 0;
+}
+
+#rtsp-advanced {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#rtsp-advanced summary {
+  cursor: pointer;
+}
+
+#rtsp-advanced label {
+  margin-top: 8px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.inline-edit-input {
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font: inherit;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.tile-label-edit {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  z-index: 1;
+}
+
+.checkbox-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+.settings-section {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-section h3 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.dvr-order-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dvr-order-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.dvr-order-item span {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dvr-order-item button {
+  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.panel-camera-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.panel-picker-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.panel-picker-actions .btn {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.panel-camera-list {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-camera-group-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.panel-camera-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.panel-camera-item input {
+  width: auto;
+}
+
+.fullscreen-btn {
+  padding: 4px 10px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+:fullscreen {
+  background: var(--bg);
+}
+
+.form-error {
+  background: #3a1a1a;
+  border: 1px solid var(--off);
+  color: #fca5a5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin: 0;
+}

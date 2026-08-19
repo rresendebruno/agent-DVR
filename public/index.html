@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel de Câmeras</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Painel de Câmeras</h1>
+    <div class="topbar-actions">
+      <button id="btn-settings" class="btn" title="Configurações">⚙ Configurações</button>
+      <button id="btn-add-panel" class="btn">+ Novo Painel</button>
+      <button id="btn-add-dvr" class="btn btn-primary">+ Adicionar DVR</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <p id="empty-state" class="empty-state" hidden>
+      Nenhum DVR cadastrado ainda. Clique em "+ Adicionar DVR" para começar.
+    </p>
+
+    <section id="viewer" hidden>
+      <div id="viewer-header" class="dvr-group-header">
+        <span id="viewer-dot" class="status-dot"></span>
+        <h2 id="viewer-name" title="Clique para renomear"></h2>
+
+        <div class="page-nav">
+          <button id="btn-prev-dvr" type="button" class="btn page-btn" title="Anterior">‹</button>
+          <span id="viewer-index" class="page-info"></span>
+          <button id="btn-next-dvr" type="button" class="btn page-btn" title="Próximo">›</button>
+        </div>
+
+        <span class="spacer"></span>
+
+        <button id="btn-edit-panel-cameras" type="button" class="btn" hidden>✎ Câmeras</button>
+        <button id="btn-fullscreen" type="button" class="btn fullscreen-btn" title="Tela cheia">⛶</button>
+        <button id="btn-remove-dvr" type="button" class="btn btn-danger">Remover</button>
+      </div>
+
+      <div id="viewer-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="dvr-dialog">
+    <form id="dvr-form" method="dialog">
+      <h2>Adicionar DVR</h2>
+
+      <label>
+        Nome (opcional)
+        <input type="text" name="name" placeholder="Ex: Loja 1" />
+      </label>
+
+      <label>
+        Modo de conexão
+        <select name="mode" id="dvr-mode">
+          <option value="onvif">ONVIF (automático)</option>
+          <option value="rtsp">RTSP manual (DVRs antigos sem ONVIF)</option>
+        </select>
+      </label>
+
+      <div id="onvif-fields">
+        <label>
+          IP *
+          <input type="text" name="ip" placeholder="192.168.1.100" />
+        </label>
+
+        <label>
+          Porta ONVIF
+          <input type="number" name="port" placeholder="80" value="80" />
+        </label>
+
+        <label>
+          Usuário
+          <input type="text" name="username" autocomplete="off" />
+        </label>
+
+        <label>
+          Senha
+          <input type="password" name="password" autocomplete="off" />
+        </label>
+      </div>
+
+      <div id="rtsp-fields" hidden>
+        <label>
+          IP *
+          <input type="text" name="rtspIp" placeholder="192.168.1.100" />
+        </label>
+
+        <label>
+          Porta RTSP
+          <input type="number" name="rtspPort" placeholder="554" value="554" />
+        </label>
+
+        <label>
+          Usuário
+          <input type="text" name="rtspUsername" autocomplete="off" />
+        </label>
+
+        <label>
+          Senha
+          <input type="password" name="rtspPassword" autocomplete="off" />
+        </label>
+
+        <label>
+          Quantidade de canais *
+          <input type="number" name="channelCount" min="1" max="64" placeholder="16" />
+        </label>
+
+        <label>
+          Canal inicial
+          <input type="number" name="startChannel" value="1" min="0" />
+        </label>
+
+        <p class="form-hint">
+          A gente testa os padrões de URL RTSP mais comuns (Intelbras/Dahua, Hikvision) automaticamente com esses
+          dados. Se o seu DVR usar outro padrão, informe a URL manualmente abaixo.
+        </p>
+
+        <details id="rtsp-advanced">
+          <summary>Avançado: informar URL RTSP manualmente</summary>
+          <label>
+            URL RTSP (use <code>{ch}</code> no lugar do número do canal)
+            <input
+              type="text"
+              name="urlTemplate"
+              placeholder="rtsp://usuario:senha@192.168.1.100:554/caminho?channel={ch}"
+            />
+          </label>
+        </details>
+      </div>
+
+      <p id="dvr-error" class="form-error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel" class="btn">Cancelar</button>
+        <button type="submit" id="btn-submit" class="btn btn-primary">Conectar e adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog">
+    <form id="settings-form" method="dialog">
+      <h2>Configurações</h2>
+
+      <label class="checkbox-label">
+        <input type="checkbox" name="autoRotate" id="settings-autorotate" />
+        Trocar automaticamente
+      </label>
+
+      <label>
+        Intervalo entre painéis (segundos)
+        <input type="number" name="rotateSeconds" id="settings-rotate-seconds" min="3" max="300" />
+      </label>
+
+      <p class="form-hint">
+        O painel mostra um DVR (ou painel personalizado) por vez, com todas as câmeras juntas. Essa opção controla
+        se ele troca sozinho de tempos em tempos, além das setas ‹ › manuais.
+      </p>
+
+      <div class="settings-section">
+        <h3>Ordem de exibição</h3>
+        <p class="form-hint">Define a sequência ao navegar com ‹ › (e na rotação automática). Inclui DVRs e painéis personalizados.</p>
+        <ul id="screen-order-list" class="dvr-order-list"></ul>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-settings-cancel" class="btn">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="panel-dialog">
+    <form id="panel-form" method="dialog">
+      <h2 id="panel-dialog-title">Novo painel</h2>
+
+      <label>
+        Nome do painel *
+        <input type="text" id="panel-name" placeholder="Ex: Todas as câmeras" required />
+      </label>
+
+      <div class="panel-camera-picker-header">
+        <span id="panel-camera-count">0 câmeras selecionadas</span>
+        <div class="panel-picker-actions">
+          <button type="button" id="btn-panel-select-all" class="btn">Marcar todas</button>
+          <button type="button" id="btn-panel-select-none" class="btn">Desmarcar todas</button>
+        </div>
+      </div>
+
+      <div id="panel-camera-list" class="panel-camera-list"></div>
+
+      <p id="panel-error" class="form-error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-panel-cancel" class="btn">Cancelar</button>
+        <button type="submit" id="btn-panel-submit" class="btn btn-primary">Salvar painel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/hls.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
