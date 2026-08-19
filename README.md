@@ -16,13 +16,19 @@ Painel web leve, somente para **visualização** (sem áudio, sem PTZ, sem grava
    npm install
    ```
 
-2. Baixe o binário do MediaMTX para Windows (uma vez só):
+2. Baixe o binário do MediaMTX (uma vez só):
 
+   No Windows:
    ```
    powershell -ExecutionPolicy Bypass -File scripts/download-mediamtx.ps1
    ```
 
-   Isso baixa a última release e extrai `mediamtx.exe` em `mediamtx/`.
+   No Linux:
+   ```
+   bash scripts/download-mediamtx.sh
+   ```
+
+   Isso baixa a última release e extrai o binário do MediaMTX em `mediamtx/`.
 
 3. Suba o servidor:
 
@@ -33,6 +39,21 @@ Painel web leve, somente para **visualização** (sem áudio, sem PTZ, sem grava
    Ele já sobe o Express e spawna o MediaMTX junto.
 
 4. Abra `http://localhost:3000`, clique em **+ Adicionar DVR**, informe IP / porta ONVIF / usuário / senha. As câmeras aparecem automaticamente no grid.
+
+## Rodar automaticamente no boot (Linux, systemd)
+
+1. Copie o projeto pra máquina que vai rodar 24/7 (ex: `/home/painel/agent-DVR`) e rode os passos de instalação acima nela.
+2. Copie o service de exemplo e ajuste `User` e `WorkingDirectory` pro seu caso:
+   ```
+   sudo cp scripts/painel-dvr.service /etc/systemd/system/painel-dvr.service
+   sudo nano /etc/systemd/system/painel-dvr.service
+   ```
+3. Habilite e suba:
+   ```
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now painel-dvr
+   ```
+4. Acompanhar logs: `journalctl -u painel-dvr -f`. Reiniciar depois de alguma mudança: `sudo systemctl restart painel-dvr`.
 
 ## Notas
 

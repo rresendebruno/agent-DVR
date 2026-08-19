@@ -1,0 +1,15 @@
+[Unit]
+Description=Painel de Cameras (Node + MediaMTX)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=painel
+WorkingDirectory=/home/painel/agent-DVR
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
