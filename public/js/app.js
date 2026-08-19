@@ -358,10 +358,16 @@ function startPlayback(video, hlsUrl, id) {
     // vez de voltar sozinho pro ao vivo — so um F5 (que recria o player do
     // zero) resolvia. liveSyncDuration/liveMaxLatencyDuration fazem o hls.js
     // pular de volta pro ao vivo automaticamente quando o atraso cresce.
+    // lowLatencyMode fica desligado de proposito: pra um painel de cameras de
+    // seguranca alguns segundos de atraso nao importam, e o modo de baixa
+    // latencia deixa o player bem mais "tagarela" com o servidor (pede
+    // pedacinho de video com muito mais frequencia), o que amplifica
+    // qualquer instabilidade de rede — vimos isso causar "Reconectando"
+    // com frequencia em DVRs que sempre foram estaveis, numa rede com VPN.
     const hls = new Hls({
       maxBufferLength: 6,
-      lowLatencyMode: true,
-      liveSyncDuration: 2,
+      lowLatencyMode: false,
+      liveSyncDuration: 3,
       liveMaxLatencyDuration: 6,
     });
     hls.loadSource(hlsUrl);
