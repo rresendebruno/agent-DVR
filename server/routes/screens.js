@@ -1,8 +1,11 @@
 const express = require('express');
 const db = require('../db');
 const config = require('../config');
+const rastrekService = require('../rastrekService');
 
 const router = express.Router();
+
+const TRACKING_SCREEN_ID = 'tracking-rastrek';
 
 function cameraView(cam, dvr, req) {
   return {
@@ -55,6 +58,22 @@ router.get('/', (req, res) => {
     });
   }
 
+  // O mapa de rastreamento entra como mais uma screen, sem custo: so um
+  // marcador aqui, os veiculos sao buscados na Rastrek so quando essa tela
+  // de fato esta em exibicao (GET /api/tracking/vehicles), pra nao acoplar
+  // a confiabilidade da API deles com a listagem local de cameras.
+  if (rastrekService.isConfigured()) {
+    const maxOrder = screens.length ? Math.max(...screens.map((s) => s.order)) : -1;
+    screens.push({
+      id: TRACKING_SCREEN_ID,
+      type: 'tracking',
+      name: 'Rastreamento',
+      status: null,
+      order: maxOrder + 1,
+      cameras: [],
+    });
+  }
+
   screens.sort((a, b) => a.order - b.order);
   res.json(screens);
 });
@@ -70,9 +89,10 @@ router.put('/order', (req, res) => {
   const panelIds = new Set(db.get('panels').value().map((p) => p.id));
 
   for (const item of items) {
-    if (item.type !== 'dvr' && item.type !== 'panel') {
+    if (!['dvr', 'panel', 'tracking'].includes(item.type)) {
       return res.status(400).json({ error: `Tipo invalido: ${item.type}` });
     }
+    if (item.type === 'tracking') continue; // posicao fixa (sempre por ultimo), nada pra validar
     const known = item.type === 'dvr' ? dvrIds : panelIds;
     if (!known.has(item.id)) {
       return res.status(400).json({ error: `Id desconhecido: ${item.id}` });
@@ -80,6 +100,7 @@ router.put('/order', (req, res) => {
   }
 
   items.forEach((item, index) => {
+    if (item.type === 'tracking') return; // sem coluna propria pra persistir ordem
     const collection = item.type === 'dvr' ? 'dvrs' : 'panels';
     db.get(collection).find({ id: item.id }).assign({ order: index }).write();
   });

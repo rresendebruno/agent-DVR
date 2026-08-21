@@ -40,6 +40,18 @@ Painel web leve, somente para **visualização** (sem áudio, sem PTZ, sem grava
 
 4. Abra `http://localhost:3000`, clique em **+ Adicionar DVR**, informe IP / porta ONVIF / usuário / senha. As câmeras aparecem automaticamente no grid.
 
+## Rastreamento de frota (Rastrek, opcional)
+
+Se você tiver uma chave de integração da [Rastrek](https://painel.rastrek.com.br), o painel mostra um mapa ao vivo
+com a frota como mais uma tela na navegação (‹ ›), junto dos DVRs.
+
+1. Copie `.env.example` para `.env`.
+2. Preencha `RASTREK_API_KEY` com a chave de integração.
+3. Reinicie o servidor.
+
+Sem essa variável configurada, a tela de rastreamento simplesmente não aparece — o resto do painel funciona normal.
+O mapa usa tiles do OpenStreetMap, então precisa de acesso à internet (além do acesso à rede/VPN dos DVRs).
+
 ## Rodar automaticamente no boot (Linux, systemd)
 
 1. Copie o projeto pra máquina que vai rodar 24/7 (ex: `/home/painel/agent-DVR`) e rode os passos de instalação acima nela.

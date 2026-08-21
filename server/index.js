@@ -9,6 +9,8 @@ const dvrsRouter = require('./routes/dvrs');
 const camerasRouter = require('./routes/cameras');
 const panelsRouter = require('./routes/panels');
 const screensRouter = require('./routes/screens');
+const trackingRouter = require('./routes/tracking');
+const trackingCache = require('./trackingCache');
 
 const app = express();
 app.use(express.json());
@@ -22,6 +24,7 @@ app.use('/api/dvrs', dvrsRouter);
 app.use('/api/cameras', camerasRouter);
 app.use('/api/panels', panelsRouter);
 app.use('/api/screens', screensRouter);
+app.use('/api/tracking', trackingRouter);
 
 async function checkAllDvrsStatus() {
   const dvrs = db.get('dvrs').value();
@@ -58,12 +61,14 @@ async function main() {
   });
 
   setInterval(checkAllDvrsStatus, config.statusCheckIntervalMs);
+  trackingCache.start();
 }
 
 main();
 
 function shutdown() {
   mediamtx.stop();
+  trackingCache.stop();
   process.exit(0);
 }
 process.on('SIGINT', shutdown);

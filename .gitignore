@@ -1,4 +1,5 @@
 node_modules/
+.env
 server/data/db.json
 mediamtx/mediamtx.exe
 mediamtx/*.zip
@@ -6,4 +7,5 @@ mediamtx/auto.crt
 mediamtx/auto.key
 /mediamtx.zip
 public/vendor/hls.min.js
+public/vendor/leaflet/
 *.log

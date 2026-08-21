@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Painel de Câmeras</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css" />
+  <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -35,6 +38,8 @@
         <span class="spacer"></span>
 
         <button id="btn-edit-panel-cameras" type="button" class="btn" hidden>✎ Câmeras</button>
+        <button id="btn-add-map-point" type="button" class="btn" hidden>+ Ponto</button>
+        <button id="btn-edit-tracking-plates" type="button" class="btn" hidden>⚙ Placas</button>
         <button id="btn-fullscreen" type="button" class="btn fullscreen-btn" title="Tela cheia">⛶</button>
         <button id="btn-remove-dvr" type="button" class="btn btn-danger">Remover</button>
       </div>
@@ -200,7 +205,37 @@
     </form>
   </dialog>
 
+  <dialog id="tracking-settings-dialog">
+    <form id="tracking-settings-form" method="dialog">
+      <h2>Configurações do rastreamento</h2>
+
+      <p class="form-hint">
+        Escolha quais placas cadastradas na Rastrek aparecem no mapa. As desmarcadas continuam existindo na Rastrek,
+        só ficam fora deste painel (e não são mais consultadas por aqui).
+      </p>
+
+      <div class="panel-camera-picker-header">
+        <span id="tracking-plate-count">0 placas selecionadas</span>
+        <div class="panel-picker-actions">
+          <button type="button" id="btn-tracking-select-all" class="btn">Marcar todas</button>
+          <button type="button" id="btn-tracking-select-none" class="btn">Desmarcar todas</button>
+        </div>
+      </div>
+
+      <div id="tracking-plate-list" class="panel-camera-list"></div>
+
+      <p id="tracking-settings-error" class="form-error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-tracking-settings-cancel" class="btn">Cancelar</button>
+        <button type="submit" id="btn-tracking-settings-submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="vendor/hls.min.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet/leaflet.markercluster.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -153,6 +153,174 @@ main {
   background: #000;
 }
 
+#tracking-map {
+  width: 100%;
+  background: var(--bg);
+}
+
+#tracking-map.tracking-map-picking,
+#tracking-map.tracking-map-picking .leaflet-container {
+  cursor: crosshair;
+}
+
+.tracking-marker {
+  position: relative;
+}
+
+.tracking-marker-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tracking-marker-stale {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--off);
+  border: 1.5px solid #fff;
+  animation: tracking-blink 1s steps(1, start) infinite;
+}
+
+@keyframes tracking-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(59, 130, 246, 0.35);
+  position: relative;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Cluster de pontos de referencia usa laranja em vez do azul dos veiculos,
+   pra dar pra distinguir os dois tipos de bolha de longe. */
+.marker-cluster-points.marker-cluster-small,
+.marker-cluster-points.marker-cluster-medium,
+.marker-cluster-points.marker-cluster-large {
+  background-color: rgba(249, 115, 22, 0.35);
+}
+
+.marker-cluster-points.marker-cluster-small div,
+.marker-cluster-points.marker-cluster-medium div,
+.marker-cluster-points.marker-cluster-large div {
+  background-color: #f97316;
+}
+
+/* Cluster com pelo menos um veiculo parado ha mais de 1h ganha um anel
+   vermelho, alem do selo piscando — assim continua visivel mesmo antes de
+   dar zoom/expandir o cluster. */
+.marker-cluster-has-stale {
+  box-shadow: 0 0 0 2px var(--off);
+}
+
+.tracking-cluster-stale {
+  top: -3px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
+}
+
+.tracking-tooltip {
+  background: rgba(20, 22, 26, 0.9);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.tracking-tooltip::before {
+  display: none;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.leaflet-popup-content-wrapper a {
+  color: var(--accent);
+}
+
+.tracking-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+  font-size: 13px;
+}
+
+.tracking-popup-plate {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tracking-popup label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tracking-popup input[type='text'] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.tracking-popup input[type='color'] {
+  width: 100%;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  padding: 2px;
+}
+
+.tracking-popup-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tracking-popup-actions .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.tracking-popup-info {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
 .tile video {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -205,7 +373,8 @@ dialog::backdrop {
 
 #dvr-form,
 #settings-form,
-#panel-form {
+#panel-form,
+#tracking-settings-form {
   padding: 20px;
   width: 320px;
   display: flex;
@@ -213,20 +382,23 @@ dialog::backdrop {
   gap: 12px;
 }
 
-#panel-form {
+#panel-form,
+#tracking-settings-form {
   width: 480px;
 }
 
 #dvr-form h2,
 #settings-form h2,
-#panel-form h2 {
+#panel-form h2,
+#tracking-settings-form h2 {
   margin: 0 0 4px;
   font-size: 17px;
 }
 
 #dvr-form label,
 #settings-form label,
-#panel-form label {
+#panel-form label,
+#tracking-settings-form label {
   font-size: 13px;
   color: var(--muted);
   display: flex;

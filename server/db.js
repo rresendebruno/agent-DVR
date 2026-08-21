@@ -9,6 +9,6 @@ fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
 const adapter = new FileSync(config.dbFile);
 const db = low(adapter);
 
-db.defaults({ dvrs: [], cameras: [], panels: [] }).write();
+db.defaults({ dvrs: [], cameras: [], panels: [], vehicleOverrides: [], mapPoints: [] }).write();
 
 module.exports = db;
